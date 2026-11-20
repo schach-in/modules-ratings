@@ -144,9 +144,32 @@ function mf_ratings_dwzliste_verbaende($row) {
 	if ($name === '') return [];
 
 	return [
-		'Verband' => $code,
+		'Verband' => mf_ratings_verband_replace($code, $name),
 		'LV' => $row['landesverband'] ?? '',
 		'Uebergeordnet' => $row['uebergeordneterverband'] ?? '',
 		'Verbandname' => $name
 	];
+}
+
+/**
+ * federation code from ratings_verbaende_replace, keyed by federation name
+ *
+ * Württemberg Kreise in the 2026-09-30 export reuse the Bezirk code. The
+ * setting restores the distinct codes from the 2004-05-19 list. The parent
+ * code is left as the source sent it.
+ *
+ * @param string $code
+ * @param string $name
+ * @return string
+ */
+function mf_ratings_verband_replace($code, $name) {
+	$code = trim($code);
+	$name = trim($name);
+	if ($code === '' OR $name === '') return $code;
+	$replacements = wrap_setting('ratings_verbaende_replace');
+	if (!is_array($replacements)) return $code;
+	if (!array_key_exists($name, $replacements)) return $code;
+	$replacement = trim((string) $replacements[$name]);
+	if ($replacement === '') return $code;
+	return $replacement;
 }

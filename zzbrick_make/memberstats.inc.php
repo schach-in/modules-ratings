@@ -210,6 +210,7 @@ function mod_ratings_make_memberstats($params) {
  */
 function mf_ratings_memberstats_import($archive, $overwrite) {
 	wrap_include('sync', 'ratings');
+	wrap_include('dwz-csv', 'ratings');
 
 	mf_ratings_memberstats_log('unzip', ['snapshot' => $archive['date']]);
 	$folder = mf_ratings_unzip('DWZ', $archive['filename']);
@@ -777,6 +778,8 @@ function mf_ratings_memberstats_load_sql($filename, $target_table, $snapshot_dat
 			$values = mf_ratings_memberstats_sql_normalize_spieler($values);
 			$line = preg_replace('/VALUES\s+\(.+\)\s*;?\s*$/', 'VALUES '.$values, trim($line));
 		}
+		if ($values !== null && $kind === 'verbaende')
+			$values = mf_ratings_memberstats_sql_verbaende($values);
 		if ($values === null) {
 			if (!mf_ratings_memberstats_load_sql_flush($replace, $batch)) {
 				$failed = true;
@@ -890,6 +893,57 @@ function mf_ratings_memberstats_sql_parse_values($values) {
 	if ($field !== '' || $fields)
 		$fields[] = trim($field);
 	return $fields;
+}
+
+/**
+ * apply ratings_verbaende_replace to one verbaende VALUES tuple
+ *
+ * Column order is Verband, LV, Uebergeordnet, Verbandname. Only Verband
+ * changes; Uebergeordnet stays the parent code from the source.
+ *
+ * @param string $values (…) tuple
+ * @return string
+ */
+function mf_ratings_memberstats_sql_verbaende($values) {
+	$fields = mf_ratings_memberstats_sql_parse_values($values);
+	if (!$fields OR count($fields) < 4) return $values;
+	$code = mf_ratings_memberstats_sql_unquote($fields[0]);
+	$name = mf_ratings_memberstats_sql_unquote($fields[3]);
+	$replacement = mf_ratings_verband_replace($code, $name);
+	if ($replacement === $code) return $values;
+	$fields[0] = mf_ratings_memberstats_sql_requote($fields[0], $replacement);
+	return '('.implode(',', $fields).')';
+}
+
+/**
+ * literal text inside a SQL string field
+ *
+ * @param string $value quoted or bare SQL token
+ * @return string
+ */
+function mf_ratings_memberstats_sql_unquote($value) {
+	$value = trim($value);
+	$length = strlen($value);
+	if ($length < 2) return $value;
+	$quote = $value[0];
+	if (($quote !== '"' AND $quote !== "'") OR $value[$length - 1] !== $quote)
+		return $value;
+	return stripcslashes(substr($value, 1, -1));
+}
+
+/**
+ * quote a replacement code with the quote character of the original token
+ *
+ * @param string $original quoted or bare SQL token
+ * @param string $text
+ * @return string
+ */
+function mf_ratings_memberstats_sql_requote($original, $text) {
+	$original = trim($original);
+	$quote = '"';
+	if ($original !== '' AND ($original[0] === "'" OR $original[0] === '"'))
+		$quote = $original[0];
+	return $quote.addcslashes($text, '\\'.$quote).$quote;
 }
 
 function mf_ratings_memberstats_sql_null_empty($value) {
@@ -1493,6 +1547,7 @@ function mf_ratings_memberstats_txt_verbaende($fields, $target_table) {
 	$uebergeordnet = trim($fields[2]);
 	$verbandname = $fields[3];
 	if ($verband === '' OR $verbandname === '') return '';
+	$verband = mf_ratings_verband_replace($verband, $verbandname);
 	$sql = sprintf('INSERT INTO `%s` (`Verband`, `LV`, `Uebergeordnet`, `Verbandname`)'
 		.' VALUES ("%s", "%s", "%s", "%s")',
 		$target_table,
