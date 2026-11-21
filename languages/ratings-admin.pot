@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- ratings module\n"
-"POT-Creation-Date: 2026-11-20 22:38+0000\n"
+"POT-Creation-Date: 2026-11-21 18:49+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -59,15 +59,15 @@ msgid "overwrite"
 msgstr ""
 
 #: behaviour/memberstats.js:45
-#: zzbrick_tables/nuliga-clubs.php:72
+#: zzbrick_tables/nuliga-clubs.php:75
 msgid "Contact"
 msgstr ""
 
 #: behaviour/memberstats.js:46
 #: zzbrick_tables/fide-players.php:32
 #: zzbrick_tables/fide-players.php:134
-#: zzbrick_tables/nuliga-clubs.php:65
-#: zzbrick_tables/nuliga-clubs.php:147
+#: zzbrick_tables/nuliga-clubs.php:68
+#: zzbrick_tables/nuliga-clubs.php:150
 msgid "Federation"
 msgstr ""
 
@@ -244,145 +244,157 @@ msgid "Time to wait between each request to DeWIS"
 msgstr ""
 
 #: configuration/settings.cfg:70
+msgid "Club profile on DSB webpage"
+msgstr ""
+
+#: configuration/settings.cfg:75
 msgid "Some federations in the DSB have a club code, too, that is undocumented."
 msgstr ""
 
-#: configuration/settings.cfg:74
+#: configuration/settings.cfg:79
 msgid "Player profile on DSB webpage"
 msgstr ""
 
-#: configuration/settings.cfg:79
+#: configuration/settings.cfg:84
 msgid "Player profile on FIDE webpage"
 msgstr ""
 
-#: configuration/settings.cfg:84
+#: configuration/settings.cfg:89
 msgid "URL under which the current DWZ data of the German Chess Federation is available"
 msgstr ""
 
-#: configuration/settings.cfg:89
+#: configuration/settings.cfg:94
 msgid "URL under which the current FIDE Elo data is available in TXT format"
 msgstr ""
 
-#: configuration/settings.cfg:94
+#: configuration/settings.cfg:99
 msgid "Name of file with FIDE Elo data"
 msgstr ""
 
-#: configuration/settings.cfg:98
+#: configuration/settings.cfg:103
 msgid "Use rating list from schachbund.de (DSB)"
 msgstr ""
 
-#: configuration/settings.cfg:103
+#: configuration/settings.cfg:108
 msgid "Use rating list from fide.com (FIDE)"
 msgstr ""
 
-#: configuration/settings.cfg:108
+#: configuration/settings.cfg:113
 msgid "use logfile for sync of DWZ rating data"
 msgstr ""
 
-#: configuration/settings.cfg:113
+#: configuration/settings.cfg:118
 msgid "List of fields for DWZ sync log"
 msgstr ""
 
-#: configuration/settings.cfg:120
-#: configuration/settings.cfg:143
-#: configuration/settings.cfg:166
-#: configuration/settings.cfg:189
+#: configuration/settings.cfg:125
+#: configuration/settings.cfg:148
+#: configuration/settings.cfg:171
+#: configuration/settings.cfg:194
 msgid "Logfile tokens might contain spaces?"
 msgstr ""
 
-#: configuration/settings.cfg:126
+#: configuration/settings.cfg:131
 msgid "Validity of entries in DWZ sync log"
 msgstr ""
 
-#: configuration/settings.cfg:131
+#: configuration/settings.cfg:136
 msgid "use logfile for sync of Elo rating data"
 msgstr ""
 
-#: configuration/settings.cfg:136
+#: configuration/settings.cfg:141
 msgid "List of fields for Elo sync log"
 msgstr ""
 
-#: configuration/settings.cfg:149
+#: configuration/settings.cfg:154
 msgid "Validity of entries in Elo sync log"
 msgstr ""
 
-#: configuration/settings.cfg:154
+#: configuration/settings.cfg:159
 msgid "use logfile for memberstats import"
 msgstr ""
 
-#: configuration/settings.cfg:159
+#: configuration/settings.cfg:164
 msgid "List of fields for memberstats import log"
 msgstr ""
 
-#: configuration/settings.cfg:172
+#: configuration/settings.cfg:177
 msgid "Validity of entries in memberstats import log"
 msgstr ""
 
-#: configuration/settings.cfg:177
+#: configuration/settings.cfg:182
 msgid "use logfile for the person update job"
 msgstr ""
 
-#: configuration/settings.cfg:182
+#: configuration/settings.cfg:187
 msgid "List of fields for the person update log"
 msgstr ""
 
-#: configuration/settings.cfg:195
+#: configuration/settings.cfg:200
 msgid "Validity of entries in the person update log"
 msgstr ""
 
-#: configuration/settings.cfg:200
+#: configuration/settings.cfg:205
 msgid "Categories of contacts or contacts that have members with ratings"
 msgstr ""
 
-#: configuration/settings.cfg:207
+#: configuration/settings.cfg:212
 msgid "Emit a progress log entry per this many source-file bytes consumed by the memberstats loaders"
 msgstr ""
 
-#: configuration/settings.cfg:212
+#: configuration/settings.cfg:217
 msgid "Rows per batched REPLACE/INSERT when loading DWZ snapshot files into memberstats staging tables"
 msgstr ""
 
-#: configuration/settings.cfg:217
+#: configuration/settings.cfg:222
 msgid "Polling interval in seconds for memberstats progress display"
 msgstr ""
 
-#: configuration/settings.cfg:222
+#: configuration/settings.cfg:227
 msgid "Time in seconds without a memberstats log entry after which the worker is considered stuck"
 msgstr ""
 
-#: configuration/settings.cfg:227
+#: configuration/settings.cfg:232
 msgid "Number of memberstats log entries returned to the progress poller (0 = all)"
 msgstr ""
 
-#: configuration/settings.cfg:232
+#: configuration/settings.cfg:237
 msgid "Countdown in seconds before the next snapshot import starts automatically while the memberstats page stays open"
 msgstr ""
 
-#: configuration/settings.cfg:237
+#: configuration/settings.cfg:242
+msgid "Club profile on nuLiga"
+msgstr ""
+
+#: configuration/settings.cfg:247
 msgid "nuLiga clubSearch endpoint (GET list and GET by ZPS)"
 msgstr ""
 
-#: configuration/settings.cfg:242
+#: configuration/settings.cfg:252
 msgid "nuLiga clubSearch confederation parameter (e.g. LV0 DSB)"
 msgstr ""
 
-#: configuration/settings.cfg:246
+#: configuration/settings.cfg:256
 msgid "nuLiga clubSearch searchPattern values per state federation (code => label)"
 msgstr ""
 
-#: configuration/settings.cfg:269
+#: configuration/settings.cfg:279
 msgid "DWZ rows per step when updating person identifiers"
 msgstr ""
 
-#: configuration/settings.cfg:274
+#: configuration/settings.cfg:284
+msgid "Organisation profile on schach.in"
+msgstr ""
+
+#: configuration/settings.cfg:289
 msgid "Last imported status of the German DWZ database"
 msgstr ""
 
-#: configuration/settings.cfg:278
+#: configuration/settings.cfg:293
 msgid "Last imported status of the FIDE Elo database"
 msgstr ""
 
-#: configuration/settings.cfg:282
+#: configuration/settings.cfg:297
 msgid "Federation code to store when the source repeats another code. The key is the federation name."
 msgstr ""
 
@@ -485,7 +497,7 @@ msgstr ""
 #: templates/dewis-organisations.template.txt:20
 #: zzbrick_tables/dwz-spieler.php:38
 #: zzbrick_tables/memberstats.php:34
-#: zzbrick_tables/nuliga-clubs.php:35
+#: zzbrick_tables/nuliga-clubs.php:38
 #: zzbrick_tables/nuliga-venues.php:26
 msgid "Club"
 msgstr ""
@@ -625,8 +637,8 @@ msgstr ""
 
 #: templates/dewis-update.template.txt:17
 #: zzbrick_tables/dwz-spieler.php:43
-#: zzbrick_tables/nuliga-clubs.php:30
-#: zzbrick_tables/nuliga-clubs.php:155
+#: zzbrick_tables/nuliga-clubs.php:33
+#: zzbrick_tables/nuliga-clubs.php:158
 msgid "ZPS"
 msgstr ""
 
@@ -741,41 +753,41 @@ msgstr ""
 msgid "Imported %s"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:565
-#: zzbrick_make/memberstats.inc.php:743
-#: zzbrick_make/memberstats.inc.php:1062
-#: zzbrick_make/memberstats.inc.php:1173
+#: zzbrick_make/memberstats.inc.php:562
+#: zzbrick_make/memberstats.inc.php:740
+#: zzbrick_make/memberstats.inc.php:1059
+#: zzbrick_make/memberstats.inc.php:1170
 msgid "Unable to open %s"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:643
+#: zzbrick_make/memberstats.inc.php:640
 msgid "No %s.sql, %s.csv or %s.txt found in archive %s"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:819
-#: zzbrick_make/memberstats.inc.php:1134
-#: zzbrick_make/memberstats.inc.php:1263
+#: zzbrick_make/memberstats.inc.php:816
+#: zzbrick_make/memberstats.inc.php:1131
+#: zzbrick_make/memberstats.inc.php:1260
 msgid "%s load failed for %s"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:1094
-#: zzbrick_make/memberstats.inc.php:1223
+#: zzbrick_make/memberstats.inc.php:1091
+#: zzbrick_make/memberstats.inc.php:1220
 msgid "Unknown staging table %s"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:1184
+#: zzbrick_make/memberstats.inc.php:1181
 msgid "Empty CSV %s"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:1619
+#: zzbrick_make/memberstats.inc.php:1616
 msgid "Unable to insert federation for %s (%s)"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:1723
+#: zzbrick_make/memberstats.inc.php:1720
 msgid "Unable to insert contact for %s (%s)"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:1775
+#: zzbrick_make/memberstats.inc.php:1772
 msgid "No parent contact for %s (parent code %s)"
 msgstr ""
 
@@ -1095,7 +1107,7 @@ msgstr ""
 
 #: zzbrick_tables/dwz-spieler.php:121
 #: zzbrick_tables/fide-players.php:121
-#: zzbrick_tables/nuliga-clubs.php:116
+#: zzbrick_tables/nuliga-clubs.php:119
 #: zzbrick_tables/nuliga-venues.php:57
 #: zzbrick_tables/wikidata-players.php:46
 #: zzbrick_tables/wikidata-uris.php:39
@@ -1260,49 +1272,49 @@ msgstr ""
 msgid "nuLiga club number"
 msgstr ""
 
-#: zzbrick_tables/nuliga-clubs.php:33
+#: zzbrick_tables/nuliga-clubs.php:36
 msgid "German club code (club pass number)"
 msgstr ""
 
-#: zzbrick_tables/nuliga-clubs.php:48
+#: zzbrick_tables/nuliga-clubs.php:51
 msgid "Venues"
 msgstr ""
 
-#: zzbrick_tables/nuliga-clubs.php:68
+#: zzbrick_tables/nuliga-clubs.php:71
 msgid "Confederation"
 msgstr ""
 
-#: zzbrick_tables/nuliga-clubs.php:76
+#: zzbrick_tables/nuliga-clubs.php:79
 #: zzbrick_tables/nuliga-venues.php:47
 msgid "Street"
 msgstr ""
 
-#: zzbrick_tables/nuliga-clubs.php:81
+#: zzbrick_tables/nuliga-clubs.php:84
 msgid "Contact postcode"
 msgstr ""
 
-#: zzbrick_tables/nuliga-clubs.php:83
+#: zzbrick_tables/nuliga-clubs.php:86
 #: zzbrick_tables/nuliga-venues.php:53
 msgid "Postcode/Place"
 msgstr ""
 
-#: zzbrick_tables/nuliga-clubs.php:88
+#: zzbrick_tables/nuliga-clubs.php:91
 msgid "Contact place"
 msgstr ""
 
-#: zzbrick_tables/nuliga-clubs.php:92
+#: zzbrick_tables/nuliga-clubs.php:95
 msgid "Phone"
 msgstr ""
 
-#: zzbrick_tables/nuliga-clubs.php:96
+#: zzbrick_tables/nuliga-clubs.php:99
 msgid "Email"
 msgstr ""
 
-#: zzbrick_tables/nuliga-clubs.php:100
+#: zzbrick_tables/nuliga-clubs.php:103
 msgid "Website"
 msgstr ""
 
-#: zzbrick_tables/nuliga-clubs.php:104
+#: zzbrick_tables/nuliga-clubs.php:107
 msgid "Import run"
 msgstr ""
 

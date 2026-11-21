@@ -31,7 +31,7 @@ $zz['fields'][1]['link'] = 'https://www.wikidata.org/wiki/Q';
 $zz['fields'][2]['field_name'] = 'fide_id';
 $zz['fields'][2]['explanation'] = 'identification number of a player within FIDE database';
 $zz['fields'][2]['link'] = [
-	'area' => 'ratings_fide_profile',
+	'route' => 'ratings_fide_profile',
 	'fields' => ['fide_id']
 ];
 $zz['fields'][2]['type'] = 'number';	

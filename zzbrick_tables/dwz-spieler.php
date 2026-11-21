@@ -26,7 +26,7 @@ $zz['fields'][17]['field_name'] = 'NU_ID';
 $zz['fields'][17]['title'] = 'nuLiga ID';
 $zz['fields'][17]['explanation'] = 'Person ID from the DSB/nuLiga DWZ list';
 $zz['fields'][17]['link'] = [
-	'area' => 'ratings_dsb_profile',
+	'route' => 'ratings_dsb_profile',
 	'fields' => ['NU_ID']
 ];
 
@@ -111,7 +111,7 @@ $zz['fields'][20]['hide_in_list_if_empty'] = true;
 $zz['fields'][14]['title'] = 'FIDE-ID';
 $zz['fields'][14]['field_name'] = 'FIDE_ID';
 $zz['fields'][14]['link'] = [
-	'area' => 'ratings_fide_profile',
+	'route' => 'ratings_fide_profile',
 	'fields' => ['FIDE_ID']
 ];
 

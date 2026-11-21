@@ -25,7 +25,10 @@ $zz['fields'][1]['type'] = 'id';
 $zz['fields'][1]['show_id'] = true;
 $zz['fields'][1]['import_id_value'] = true;
 $zz['fields'][1]['explanation'] = 'nuLiga club number';
-$zz['fields'][1]['link'] = 'https://dsb-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/clubInfoDisplay?club=';
+$zz['fields'][1]['link'] = [
+	'route' => 'ratings_nuliga_club_profile',
+	'fields' => ['nuliga_club_id']
+];
 
 $zz['fields'][2]['title'] = 'ZPS';
 $zz['fields'][2]['field_name'] = 'zps';
@@ -39,8 +42,8 @@ $zz['fields'][3]['unless']['export_mode']['list_suffix'] = '</strong>';
 $zz['fields'][3]['character_set'] = 'utf8';
 $zz['fields'][3]['unless']['export_mode']['list_append_next'] = true;
 $zz['fields'][3]['link'] = [
-	'area' => 'contacts_profile[%s]',
-	'area_fields' => ['contact_scope'],
+	'route' => 'contacts_profile[%s]',
+	'route_fields' => ['contact_scope'],
 	'fields' => ['identifier'],
 ];
 
