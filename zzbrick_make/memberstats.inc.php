@@ -509,17 +509,13 @@ function mf_ratings_memberstats_contacts_end_date($snapshot_date, $codes, $categ
 	$contacts = wrap_db_fetch($sql, 'code');
 	if (!$contacts) return 0;
 
-	$sql = 'UPDATE contacts c
-		INNER JOIN contacts_identifiers ci ON ci.contact_id = c.contact_id
-		SET c.end_date = "%s"
-		WHERE ci.identifier IN ('.$in.')
-		AND ci.identifier_category_id = /*_ID categories identifiers/pass-dsb _*/
-		AND c.contact_category_id IN ('.$categories.')
-		AND ISNULL(c.end_date)';
-	$sql = sprintf($sql, wrap_db_escape($end_date));
-	wrap_db_query($sql);
-
+	$updated = 0;
 	foreach ($contacts as $code => $contact) {
+		$line = [
+			'contact_id' => $contact['contact_id'],
+			'end_date' => $end_date
+		];
+		if (!zzform_update('contacts', $line)) continue;
 		$entry = [
 			'snapshot' => $snapshot_date,
 			'contact_id' => $contact['contact_id'],
@@ -528,8 +524,9 @@ function mf_ratings_memberstats_contacts_end_date($snapshot_date, $codes, $categ
 		];
 		$entry[$log_code_field] = $code;
 		mf_ratings_memberstats_log('contact_end', $entry);
+		$updated++;
 	}
-	return count($contacts);
+	return $updated;
 }
 
 /**
