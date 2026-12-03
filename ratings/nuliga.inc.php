@@ -93,6 +93,90 @@ function mf_ratings_nuliga_fetch_club_by_zps($zps, $confederation = null) {
 }
 
 /**
+ * Load one nuLiga club profile.
+ *
+ * @param int $nuliga_club_id
+ * @return array|null see mf_ratings_nuliga_parse_club_profile(), null if the fetch failed
+ */
+function mf_ratings_nuliga_fetch_club_profile($nuliga_club_id) {
+	$url = wrap_path('ratings_nuliga_club_profile', $nuliga_club_id);
+	if (!$url) return null;
+
+	$html = mf_ratings_nuliga_fetch($url);
+	if (!$html) return null;
+	return mf_ratings_nuliga_parse_club_profile($html);
+}
+
+/**
+ * Parse the header of a nuLiga club profile page.
+ *
+ * The paragraph below the club name holds "Label: value" pairs, e.g.
+ * "VNr.: 70202, Gründungsjahr: -" and, once the club has left,
+ * "Verein ist ausgetreten am: 30.06.2026".
+ *
+ * @param string $html
+ * @return array vnr, founding_year, exit_date (YYYY-MM-DD); null when not shown
+ */
+function mf_ratings_nuliga_parse_club_profile($html) {
+	$labels = [
+		'VNr.' => 'vnr',
+		'Gründungsjahr' => 'founding_year',
+		'Verein ist ausgetreten am' => 'exit_date',
+	];
+	$profile = array_fill_keys($labels, null);
+
+	libxml_use_internal_errors(true);
+	$dom = new DOMDocument();
+	$dom->loadHTML('<?xml encoding="UTF-8">'.$html, LIBXML_NOWARNING | LIBXML_NOERROR);
+	libxml_clear_errors();
+	$xpath = new DOMXPath($dom);
+	$header = $xpath->query('//h1/following-sibling::p[1]')->item(0);
+	if (!$header) return $profile;
+
+	foreach (mf_ratings_nuliga_node_lines($header) as $line) {
+		$line = str_replace("\u{a0}", ' ', $line);
+		preg_match_all('/([^:,]+):\s*([^,]*)/u', $line, $matches, PREG_SET_ORDER);
+		foreach ($matches as $match) {
+			$label = trim($match[1]);
+			if (!array_key_exists($label, $labels)) continue;
+			$value = trim($match[2]);
+			if ($value === '' OR $value === '-') continue;
+			$profile[$labels[$label]] = $value;
+		}
+	}
+	if ($profile['exit_date']) {
+		wrap_include('validate', 'zzform');
+		$profile['exit_date'] = zz_check_date($profile['exit_date']) ?: null;
+	}
+	return $profile;
+}
+
+/**
+ * nuLiga club id from nuliga_clubs for a ZPS code, raw or normalized
+ *
+ * @param string $zps
+ * @return int|null
+ */
+function mf_ratings_nuliga_club_id($zps) {
+	$zps = trim((string) $zps);
+	if ($zps === '') return null;
+
+	$codes = array_unique(array_filter([
+		$zps,
+		mf_ratings_zps_normalize($zps),
+	]));
+	$escaped = array_map('wrap_db_escape', $codes);
+	$sql = 'SELECT nuliga_club_id
+		FROM nuliga_clubs
+		WHERE zps IN ("%s")
+		LIMIT 1';
+	$sql = sprintf($sql, implode('","', $escaped));
+	$row = wrap_db_fetch($sql);
+	if (empty($row['nuliga_club_id'])) return null;
+	return (int) $row['nuliga_club_id'];
+}
+
+/**
  * Parse nuLiga clubSearch HTML into club rows.
  *
  * @param string $html

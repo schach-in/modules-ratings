@@ -181,7 +181,9 @@ function mod_ratings_make_memberstats($params) {
  * verbaende.sql or verbaende.txt, missing federation contacts are created
  * before clubs. Clubs or federations present in the chronologically
  * previous archive's vereine/verbaende but absent from the current snapshot
- * get contacts.end_date set to YYYY-MM-00 (month of the snapshot). auto-creates `contacts` for any ZPS codes whose club is not currently
+ * get contacts.end_date set to YYYY-MM-00 (month of the snapshot). On the
+ * newest snapshot, a nuLiga club profile that names an exit day is used
+ * instead. auto-creates `contacts` for any ZPS codes whose club is not currently
  * linked, and inserts one row per player into memberstats with the given
  * snapshot_date. With $overwrite, existing rows for that date are removed
  * first so a re-import is idempotent.
@@ -280,7 +282,9 @@ function mf_ratings_memberstats_import($archive, $overwrite) {
  * staging tables with the chronologically previous DWZ archive. Codes
  * that existed before but not now get end_date = YYYY-MM-00 from the
  * current snapshot date, but only when a matching pass-dsb contact
- * exists with end_date still NULL.
+ * exists with end_date still NULL. When this snapshot is the newest
+ * archive, a club profile exit date replaces that month. Federation
+ * contacts keep the snapshot month.
  *
  * Current snapshot codes are read from $current_folder (the archive
  * just unzipped), not from staging tables that may already be dropped.
@@ -301,6 +305,7 @@ function mf_ratings_memberstats_close_removed($snapshot_date, $has_verbaende, $c
 
 	$previous_folder = mf_ratings_unzip('DWZ', $previous['filename']);
 	$contacts_closed = 0;
+	$use_nuliga_exit_date = mf_ratings_memberstats_is_latest_snapshot($snapshot_date);
 
 	$previous_vereine = mf_ratings_memberstats_archive_codes($previous_folder, ['vereine'], true);
 	$current_vereine = mf_ratings_memberstats_archive_codes($current_folder, ['vereine'], true);
@@ -313,7 +318,8 @@ function mf_ratings_memberstats_close_removed($snapshot_date, $has_verbaende, $c
 				wrap_category_id('contact/club'),
 				wrap_category_id('contact/chess-department')
 			],
-			'club_code'
+			'club_code',
+			$use_nuliga_exit_date
 		);
 	}
 
@@ -343,6 +349,18 @@ function mf_ratings_memberstats_close_removed($snapshot_date, $has_verbaende, $c
 		'snapshot' => $snapshot_date,
 		'contacts_closed' => $contacts_closed
 	]);
+}
+
+/**
+ * true when $snapshot_date is the newest non-corrupt DWZ archive on disk
+ *
+ * @param string $snapshot_date YYYY-MM-DD
+ * @return bool
+ */
+function mf_ratings_memberstats_is_latest_snapshot($snapshot_date) {
+	$archives = mf_ratings_archives('DWZ');
+	if (!$archives) return false;
+	return $archives[0]['date'] === $snapshot_date;
 }
 
 /**
@@ -487,9 +505,10 @@ function mf_ratings_memberstats_end_date($snapshot_date) {
  * @param array $codes pass-dsb identifiers no longer in the export
  * @param array $category_ids contacts.contact_category_id values to match
  * @param string $log_code_field club_code or verband_code in progress log
+ * @param bool $use_nuliga_exit_date replace the snapshot month with a profile exit day
  * @return int number of contacts updated
  */
-function mf_ratings_memberstats_contacts_end_date($snapshot_date, $codes, $category_ids, $log_code_field) {
+function mf_ratings_memberstats_contacts_end_date($snapshot_date, $codes, $category_ids, $log_code_field, $use_nuliga_exit_date = false) {
 	if (!$codes) return 0;
 	$codes = array_values(array_unique(array_filter($codes)));
 	if (!$codes) return 0;
@@ -508,25 +527,48 @@ function mf_ratings_memberstats_contacts_end_date($snapshot_date, $codes, $categ
 		AND ISNULL(c.end_date)';
 	$contacts = wrap_db_fetch($sql, 'code');
 	if (!$contacts) return 0;
+	if ($use_nuliga_exit_date)
+		wrap_include('nuliga', 'ratings');
 
 	$updated = 0;
 	foreach ($contacts as $code => $contact) {
+		$contact_end_date = $end_date;
+		if ($use_nuliga_exit_date) {
+			$exit_date = mf_ratings_memberstats_nuliga_exit_date($code);
+			if ($exit_date)
+				$contact_end_date = $exit_date;
+		}
 		$line = [
 			'contact_id' => $contact['contact_id'],
-			'end_date' => $end_date
+			'end_date' => $contact_end_date
 		];
 		if (!zzform_update('contacts', $line)) continue;
 		$entry = [
 			'snapshot' => $snapshot_date,
 			'contact_id' => $contact['contact_id'],
 			'contact' => $contact['contact'],
-			'end_date' => $end_date
+			'end_date' => $contact_end_date
 		];
 		$entry[$log_code_field] = $code;
 		mf_ratings_memberstats_log('contact_end', $entry);
 		$updated++;
 	}
 	return $updated;
+}
+
+/**
+ * exit day from the nuLiga profile of one removed club
+ *
+ * @param string $zps
+ * @return string|null YYYY-MM-DD
+ */
+function mf_ratings_memberstats_nuliga_exit_date($zps) {
+	$nuliga_club_id = mf_ratings_nuliga_club_id($zps);
+	if (!$nuliga_club_id) return null;
+
+	$profile = mf_ratings_nuliga_fetch_club_profile($nuliga_club_id);
+	if (empty($profile['exit_date'])) return null;
+	return $profile['exit_date'];
 }
 
 /**

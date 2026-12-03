@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- ratings module\n"
-"POT-Creation-Date: 2026-11-21 18:49+0000\n"
+"POT-Creation-Date: 2026-12-03 10:36+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -398,7 +398,7 @@ msgstr ""
 msgid "Federation code to store when the source repeats another code. The key is the federation name."
 msgstr ""
 
-#: ratings/nuliga.inc.php:208
+#: ratings/nuliga.inc.php:292
 msgid "Unknown nuLiga federation %s."
 msgstr ""
 
@@ -753,41 +753,41 @@ msgstr ""
 msgid "Imported %s"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:562
-#: zzbrick_make/memberstats.inc.php:740
-#: zzbrick_make/memberstats.inc.php:1059
-#: zzbrick_make/memberstats.inc.php:1170
+#: zzbrick_make/memberstats.inc.php:604
+#: zzbrick_make/memberstats.inc.php:782
+#: zzbrick_make/memberstats.inc.php:1101
+#: zzbrick_make/memberstats.inc.php:1212
 msgid "Unable to open %s"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:640
+#: zzbrick_make/memberstats.inc.php:682
 msgid "No %s.sql, %s.csv or %s.txt found in archive %s"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:816
-#: zzbrick_make/memberstats.inc.php:1131
-#: zzbrick_make/memberstats.inc.php:1260
+#: zzbrick_make/memberstats.inc.php:858
+#: zzbrick_make/memberstats.inc.php:1173
+#: zzbrick_make/memberstats.inc.php:1302
 msgid "%s load failed for %s"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:1091
-#: zzbrick_make/memberstats.inc.php:1220
+#: zzbrick_make/memberstats.inc.php:1133
+#: zzbrick_make/memberstats.inc.php:1262
 msgid "Unknown staging table %s"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:1181
+#: zzbrick_make/memberstats.inc.php:1223
 msgid "Empty CSV %s"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:1616
+#: zzbrick_make/memberstats.inc.php:1658
 msgid "Unable to insert federation for %s (%s)"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:1720
+#: zzbrick_make/memberstats.inc.php:1762
 msgid "Unable to insert contact for %s (%s)"
 msgstr ""
 
-#: zzbrick_make/memberstats.inc.php:1772
+#: zzbrick_make/memberstats.inc.php:1814
 msgid "No parent contact for %s (parent code %s)"
 msgstr ""
 
